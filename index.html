@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Modern Web App</title>
+<title>Shlok CI/CD Website</title>
 
 <style>
     * {
@@ -14,79 +14,88 @@
     }
 
     body {
-        background: linear-gradient(135deg, #667eea, #764ba2);
-        color: white;
-        min-height: 100vh;
+        background: #f9fafb;
+        color: #333;
     }
 
     header {
+        background: white;
+        padding: 15px 40px;
         display: flex;
         justify-content: space-between;
-        padding: 20px 40px;
-        background: rgba(0,0,0,0.2);
-        backdrop-filter: blur(10px);
+        align-items: center;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        position: sticky;
+        top: 0;
     }
 
     header h1 {
-        font-size: 24px;
+        font-size: 20px;
+        color: #2563eb;
     }
 
     nav a {
-        margin: 0 15px;
+        margin-left: 20px;
         text-decoration: none;
-        color: white;
+        color: #555;
         font-weight: 500;
         cursor: pointer;
     }
 
     nav a:hover {
-        text-decoration: underline;
+        color: #2563eb;
     }
 
     section {
         display: none;
-        padding: 50px;
-        animation: fade 0.5s ease-in-out;
+        padding: 40px;
+        max-width: 900px;
+        margin: auto;
     }
 
     section.active {
         display: block;
     }
 
-    @keyframes fade {
-        from { opacity: 0; transform: translateY(10px); }
-        to { opacity: 1; transform: translateY(0); }
+    h2 {
+        margin-bottom: 20px;
     }
 
     .card {
-        background: rgba(255,255,255,0.1);
+        background: white;
         padding: 20px;
-        border-radius: 15px;
-        margin: 20px 0;
-        backdrop-filter: blur(10px);
-        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        margin-bottom: 20px;
     }
 
     button {
-        padding: 10px 20px;
-        border: none;
-        border-radius: 25px;
-        background: #ff7eb3;
+        background: #2563eb;
         color: white;
+        border: none;
+        padding: 10px 18px;
+        border-radius: 8px;
         cursor: pointer;
         margin-top: 10px;
     }
 
     button:hover {
-        background: #ff4f91;
+        background: #1d4ed8;
     }
 
     input {
-        padding: 10px;
-        border-radius: 10px;
-        border: none;
-        margin-top: 10px;
         width: 100%;
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+    }
+
+    footer {
+        text-align: center;
+        padding: 20px;
+        margin-top: 40px;
+        color: #777;
     }
 </style>
 </head>
@@ -94,7 +103,7 @@
 <body>
 
 <header>
-    <h1>My WebApp</h1>
+    <h1>Shlok CI/CD</h1>
     <nav>
         <a onclick="showPage('home')">Home</a>
         <a onclick="showPage('about')">About</a>
@@ -104,10 +113,10 @@
 
 <!-- HOME -->
 <section id="home" class="active">
-    <h2>Welcome 👋</h2>
+    <h2>Welcome to Shlok CI/CD Website</h2>
     <div class="card">
-        <p>This is a modern single-page web application.</p>
-        <button onclick="showAlert()">Click Me</button>
+        <p>This is a clean CI/CD demo web application.</p>
+        <button onclick="welcome()">Start Pipeline</button>
     </div>
 </section>
 
@@ -115,7 +124,7 @@
 <section id="about">
     <h2>About</h2>
     <div class="card">
-        <p>This app uses HTML, CSS, and JavaScript in a single file.</p>
+        <p>This website demonstrates a simple CI/CD pipeline concept with a clean UI.</p>
     </div>
 </section>
 
@@ -125,29 +134,35 @@
     <div class="card">
         <input type="text" id="name" placeholder="Enter your name">
         <button onclick="submitForm()">Submit</button>
-        <p id="message"></p>
+        <p id="msg"></p>
     </div>
 </section>
 
+<footer>
+    © 2026 Shlok CI/CD Website
+</footer>
+
 <script>
-    function showPage(pageId) {
+    function showPage(page) {
         let sections = document.querySelectorAll("section");
         sections.forEach(sec => sec.classList.remove("active"));
-        document.getElementById(pageId).classList.add("active");
+        document.getElementById(page).classList.add("active");
     }
 
-    function showAlert() {
-        alert("Welcome to the Web App!");
+    function welcome() {
+        alert("CI/CD Pipeline Triggered 🚀");
     }
 
     function submitForm() {
         let name = document.getElementById("name").value;
-        let msg = document.getElementById("message");
+        let msg = document.getElementById("msg");
 
-        if(name.trim() === "") {
+        if(name === "") {
             msg.innerText = "Please enter your name!";
+            msg.style.color = "red";
         } else {
-            msg.innerText = "Hello " + name + " 😊";
+            msg.innerText = "Thanks, " + name + "!";
+            msg.style.color = "green";
         }
     }
 </script>
