@@ -1,1 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Web App</title>
 
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        min-height: 100vh;
+    }
+
+    header {
+        display: flex;
+        justify-content: space-between;
+        padding: 20px 40px;
+        background: rgba(0,0,0,0.2);
+        backdrop-filter: blur(10px);
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    nav a {
+        margin: 0 15px;
+        text-decoration: none;
+        color: white;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    nav a:hover {
+        text-decoration: underline;
+    }
+
+    section {
+        display: none;
+        padding: 50px;
+        animation: fade 0.5s ease-in-out;
+    }
+
+    section.active {
+        display: block;
+    }
+
+    @keyframes fade {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+        background: rgba(255,255,255,0.1);
+        padding: 20px;
+        border-radius: 15px;
+        margin: 20px 0;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 25px;
+        background: #ff7eb3;
+        color: white;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background: #ff4f91;
+    }
+
+    input {
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+        margin-top: 10px;
+        width: 100%;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>My WebApp</h1>
+    <nav>
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('about')">About</a>
+        <a onclick="showPage('contact')">Contact</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="active">
+    <h2>Welcome 👋</h2>
+    <div class="card">
+        <p>This is a modern single-page web application.</p>
+        <button onclick="showAlert()">Click Me</button>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2>About</h2>
+    <div class="card">
+        <p>This app uses HTML, CSS, and JavaScript in a single file.</p>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>Contact</h2>
+    <div class="card">
+        <input type="text" id="name" placeholder="Enter your name">
+        <button onclick="submitForm()">Submit</button>
+        <p id="message"></p>
+    </div>
+</section>
+
+<script>
+    function showPage(pageId) {
+        let sections = document.querySelectorAll("section");
+        sections.forEach(sec => sec.classList.remove("active"));
+        document.getElementById(pageId).classList.add("active");
+    }
+
+    function showAlert() {
+        alert("Welcome to the Web App!");
+    }
+
+    function submitForm() {
+        let name = document.getElementById("name").value;
+        let msg = document.getElementById("message");
+
+        if(name.trim() === "") {
+            msg.innerText = "Please enter your name!";
+        } else {
+            msg.innerText = "Hello " + name + " 😊";
+        }
+    }
+</script>
+
+</body>
+</html>
